@@ -416,9 +416,15 @@ test.describe('navigation and project explorer', () => {
 });
 
 test.describe('interactive features', () => {
-  test('Ask about Cesar answers from the local knowledge file', async ({ page }) => {
+  test('Quick answers match the local fixed file without any AI or network call', async ({ page }) => {
+    const externalRequests: string[] = [];
+    page.on('request', (request) => {
+      const url = request.url();
+      if (!url.startsWith(BASE) && !url.startsWith('data:')) externalRequests.push(url);
+    });
     await page.goto('/', { waitUntil: 'networkidle' });
-    const input = page.getByRole('combobox', { name: 'Ask about Cesar' });
+    externalRequests.length = 0;
+    const input = page.getByRole('combobox', { name: 'Quick answers about Cesar' });
     await input.click();
     await expect(page.locator('.ask-panel')).toBeVisible();
     await expect(page.locator('.ask-chip')).toHaveCount(4);
@@ -428,7 +434,7 @@ test.describe('interactive features', () => {
     await expect(page.locator('.ask-answer-text')).toContainText('SubQ Savant');
     await expect(page.locator('.ask-links a', { hasText: 'Sentience project' })).toHaveAttribute('href', '/work/sentience/');
 
-    await page.getByRole('button', { name: 'Ask another question' }).click();
+    await page.getByRole('button', { name: 'Back to all questions' }).click();
     await expect(page.locator('.ask-chip')).toHaveCount(4);
 
     await page.getByRole('button', { name: "What is Cesar's stack?" }).click().catch(async () => {
@@ -438,16 +444,17 @@ test.describe('interactive features', () => {
     await expect(page.locator('.ask-answer-text')).toContainText('TypeScript');
     await expect(page.locator('.ask-answer-text')).toContainText('Next.js');
 
-    await page.getByRole('button', { name: 'Ask another question' }).click();
+    await page.getByRole('button', { name: 'Back to all questions' }).click();
     await input.fill('Who is Cesar?');
     await input.press('Enter');
     await expect(page.locator('.ask-answer-text')).toContainText('Full Stack AI Developer');
     await expect(page.locator('.ask-answer-text')).toContainText('Philippines');
 
-    await page.getByRole('button', { name: 'Ask another question' }).click();
+    await page.getByRole('button', { name: 'Back to all questions' }).click();
     await input.fill('quantum banana');
     await input.press('Enter');
-    await expect(page.locator('.ask-answer-text')).toContainText("I don't have a verified answer");
+    await expect(page.locator('.ask-answer-text')).toContainText('No match in the quick answers');
+    expect(externalRequests).toEqual([]);
 
     await input.press('Escape');
     await expect(page.locator('.ask-panel')).toHaveCount(0);
@@ -593,7 +600,7 @@ test.describe('mobile and accessibility', () => {
     expect(mobileErrors).toEqual([]);
   });
 
-  test('mobile drawer, search, and Ask bar work', async () => {
+  test('mobile drawer, search, and quick answers work', async () => {
     await mobilePage.goto('/', { waitUntil: 'networkidle' });
 
     await mobilePage.getByRole('button', { name: 'Open navigation menu' }).click();
@@ -620,7 +627,7 @@ test.describe('mobile and accessibility', () => {
     await expect(mobilePage.getByRole('button', { name: 'Open navigation menu' })).toBeFocused();
 
     await mobilePage.goto('/', { waitUntil: 'networkidle' });
-    await mobilePage.getByRole('combobox', { name: 'Ask about Cesar' }).click();
+    await mobilePage.getByRole('combobox', { name: 'Quick answers about Cesar' }).click();
     await mobilePage.getByRole('button', { name: 'What is Sentience?' }).click();
     await expect(mobilePage.locator('.ask-answer-text')).toContainText('MCP server');
     const panel = await mobilePage.locator('.ask-panel').boundingBox();

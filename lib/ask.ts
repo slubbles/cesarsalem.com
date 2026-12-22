@@ -170,7 +170,7 @@ const entries: KnowledgeEntry[] = [
     keywords: ['this site', 'website', 'portfolio site', 'built with', 'nextjs', 'next.js', 'cloudflare', 'design'],
     phrases: [/how.*this site/i, /what.*this site/i, /this website/i],
     answer:
-      'This portfolio is a static Next.js app styled like a docs site: a fixed header, sidebar navigation, a white reading panel, and a local Ask bar that answers from a verified knowledge file. It builds to static files for Cloudflare and has no database, tracking, or paid API behind it.',
+      'This portfolio is a static Next.js app styled like a docs site: a fixed sidebar, top tabs, a dark reading column, and a local quick-answers lookup that matches keywords against a fixed file. It builds to static files for Cloudflare and has no database, tracking, or paid API behind it.',
     links: [
       { label: 'Stack & tools', href: '/stack/' },
       { label: 'GitHub', href: site.github, external: true },
@@ -213,7 +213,7 @@ export function answerQuestion(rawQuestion: string): AskAnswer | null {
 
   if (!best || bestScore < 2) {
     return {
-      text: "I don't have a verified answer for that one. Try asking about Sentience, Explanimate, Snarbles, Cesar's stack, or how to get in touch.",
+      text: "No match in the quick answers. Try Sentience, Explanimate, Snarbles, Cesar's stack, or how to get in touch.",
       links: [
         { label: 'All projects', href: '/work/' },
         { label: 'Contact', href: '/contact/' },

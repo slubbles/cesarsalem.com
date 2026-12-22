@@ -212,8 +212,8 @@ function AskBar() {
           <div className="ask-panel" id={panelId}>
             <div className="ask-panel-head">
               <span className="ask-panel-kicker">
-                <Icon name="sparkle" size={14} />
-                Ask about Cesar
+                <Icon name="list" size={14} />
+                Quick answers
               </span>
               <button type="button" className="icon-btn ask-close" onClick={() => setOpen(false)} aria-label="Close answers">
                 <Icon name="close" size={16} />
@@ -240,12 +240,12 @@ function AskBar() {
                   )}
                 </div>
                 <button type="button" className="ask-again" onClick={reset}>
-                  Ask another question
+                  Back to all questions
                 </button>
               </div>
             ) : (
               <div className="ask-suggestions">
-                <p className="ask-hint">Answers come from a small verified file about Cesar&apos;s work. Pick a question or type your own.</p>
+                <p className="ask-hint">Short answers from a fixed file about Cesar&apos;s work. Pick a question or type keywords.</p>
                 <div className="ask-chips">
                   {askSuggestions.map((suggestion) => (
                     <button key={suggestion} type="button" className="ask-chip" onClick={() => ask(suggestion)}>
@@ -258,7 +258,7 @@ function AskBar() {
           </div>
         ) : null}
 
-        <form className="ask-bar" onSubmit={onSubmit} role="search" aria-label="Ask about Cesar">
+        <form className="ask-bar" onSubmit={onSubmit} role="search" aria-label="Quick answers about Cesar">
           <input
             ref={inputRef}
             type="text"
@@ -275,8 +275,8 @@ function AskBar() {
                 inputRef.current?.blur();
               }
             }}
-            placeholder="Ask a question"
-            aria-label="Ask about Cesar"
+            placeholder="Quick answers about Cesar"
+            aria-label="Quick answers about Cesar"
             role="combobox"
             aria-autocomplete="list"
             aria-expanded={open}
@@ -287,7 +287,7 @@ function AskBar() {
           <span className="ask-hint-key" aria-hidden="true">
             Ctrl+I
           </span>
-          <button type="submit" className="ask-send" disabled={!query.trim()} aria-label="Send question">
+          <button type="submit" className="ask-send" disabled={!query.trim()} aria-label="Show answer">
             <Icon name="send" size={15} strokeWidth={2} />
           </button>
         </form>
