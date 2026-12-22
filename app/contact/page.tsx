@@ -7,7 +7,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Reach Cesar Salem by email, GitHub, X, or LinkedIn.',
+  description: 'Reach Cesar Salem by email, GitHub, X, LinkedIn, or book a 30-minute call on Calendly.',
   alternates: { canonical: '/contact/' },
 };
 
@@ -17,12 +17,21 @@ interface ContactChannel {
   title: string;
   text: string;
   href: string;
-  icon: 'mail' | 'github' | 'x' | 'linkedin' | 'facebook';
+  icon: 'mail' | 'github' | 'x' | 'linkedin' | 'facebook' | 'calendar';
   external: boolean;
   wide?: boolean;
 }
 
 const channels: ContactChannel[] = [
+  {
+    id: 'calendly',
+    kicker: 'Calendly',
+    title: 'Book a 30-min call',
+    text: 'Pick a time that works for you on Calendly. Good for project walkthroughs and longer questions.',
+    href: site.calendly,
+    icon: 'calendar',
+    external: true,
+  },
   {
     id: 'email',
     kicker: 'Email',
@@ -67,7 +76,6 @@ const channels: ContactChannel[] = [
     href: site.facebook,
     icon: 'facebook',
     external: true,
-    wide: true,
   },
 ];
 
@@ -114,7 +122,7 @@ export default function ContactPage() {
 
       <div className="callout">
         <Icon name="info" size={17} strokeWidth={1.8} />
-        <p>No form here on purpose. Email or GitHub is best for anything with details.</p>
+        <p>No form here on purpose. Book a 30-minute call on Calendly, or use email or GitHub for details.</p>
       </div>
 
       <div className="contact-note">

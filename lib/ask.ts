@@ -88,12 +88,13 @@ const entries: KnowledgeEntry[] = [
   },
   {
     id: 'contact',
-    keywords: ['contact', 'email', 'reach', 'hire', 'work with', 'talk', 'message', 'linkedin', 'twitter', 'x', 'github', 'available', 'freelance'],
-    phrases: [/how.*contact/i, /how.*reach/i, /work with cesar/i, /hire cesar/i, /is cesar available/i],
+    keywords: ['contact', 'email', 'reach', 'hire', 'work with', 'talk', 'message', 'linkedin', 'twitter', 'x', 'github', 'available', 'freelance', 'calendly', 'book', 'call', 'meeting', 'schedule'],
+    phrases: [/how.*contact/i, /how.*reach/i, /work with cesar/i, /hire cesar/i, /is cesar available/i, /book.*call/i, /schedule.*call/i],
     answer:
-      'The direct routes are email at idderfsalem98@gmail.com, X at @idderfsalem, GitHub at slubbles, and LinkedIn at idderfsalem. For project questions, GitHub or email is usually best.',
+      'The direct routes are email at idderfsalem98@gmail.com, X at @idderfsalem, GitHub at slubbles, and LinkedIn at idderfsalem. You can also book a 30-minute call at calendly.com/idderfsalem/30min. For project questions, GitHub or email is usually best.',
     links: [
       { label: 'Contact page', href: '/contact/' },
+      { label: 'Book a 30-min call', href: site.calendly, external: true },
       { label: 'Email Cesar', href: `mailto:${site.email}`, external: true },
       { label: 'X / Twitter', href: site.x, external: true },
     ],

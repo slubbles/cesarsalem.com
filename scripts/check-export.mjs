@@ -153,7 +153,7 @@ for (const file of htmlFiles) {
   for (const href of hrefs) {
     if (href.startsWith('mailto:')) continue;
     const url = new URL(href);
-    const allowed = ['github.com', 'x.com', 'www.linkedin.com', 'www.facebook.com', 'snarbles.xyz', 'cesarsalem.com'];
+    const allowed = ['github.com', 'x.com', 'www.linkedin.com', 'www.facebook.com', 'snarbles.xyz', 'calendly.com', 'cesarsalem.com'];
     check(`external host allowed in ${rel}: ${url.host}`, allowed.includes(url.host));
   }
 }

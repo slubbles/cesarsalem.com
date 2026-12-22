@@ -26,6 +26,7 @@ type IconName =
   | 'send'
   | 'external'
   | 'filter'
+  | 'calendar'
   | 'list'
   | 'map-pin'
   | 'message';
@@ -224,6 +225,12 @@ const paths: Record<IconName, ReactNode> = {
   send: <path d="M12 19V5M6 11l6-6 6 6" />,
   external: <path d="M9 15 15 9M10 9h5v5" />,
   filter: <path d="M4 6h16M7 12h10M10 18h4" />,
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2.5" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </>
+  ),
   list: (
     <>
       <path d="M8 6h12M8 12h12M8 18h12" />

@@ -12,6 +12,7 @@ export const site = {
   x: 'https://x.com/idderfsalem',
   linkedin: 'https://www.linkedin.com/in/idderfsalem/',
   facebook: 'https://www.facebook.com/slubbles',
+  calendly: 'https://calendly.com/idderfsalem/30min',
   avatar: '/cesar-photo.jpg',
   logo: '/cesar-photo.jpg',
   description:

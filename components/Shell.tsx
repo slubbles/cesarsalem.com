@@ -23,7 +23,7 @@ interface ShellProps {
   children: ReactNode;
 }
 
-type PaletteIcon = ProjectIcon | 'arrow-right' | 'github' | 'x' | 'linkedin' | 'facebook' | 'mail';
+type PaletteIcon = ProjectIcon | 'arrow-right' | 'github' | 'x' | 'linkedin' | 'facebook' | 'mail' | 'calendar';
 
 interface PaletteItem {
   id: string;
@@ -328,6 +328,7 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
       { id: 'else-x', group: 'Elsewhere', label: 'X / Twitter', hint: '@idderfsalem', keywords: 'x twitter idderfsalem', icon: 'x', href: site.x, kind: 'external' },
       { id: 'else-linkedin', group: 'Elsewhere', label: 'LinkedIn', hint: 'linkedin.com/in/idderfsalem', keywords: 'linkedin work experience idderfsalem', icon: 'linkedin', href: site.linkedin, kind: 'external' },
       { id: 'else-facebook', group: 'Elsewhere', label: 'Facebook', hint: 'facebook.com/slubbles', keywords: 'facebook fb social slubbles', icon: 'facebook', href: site.facebook, kind: 'external' },
+      { id: 'else-calendly', group: 'Elsewhere', label: 'Book a 30-min call', hint: 'calendly.com/idderfsalem/30min', keywords: 'calendly book call meeting schedule 30min 30 min appointment', icon: 'calendar', href: site.calendly, kind: 'external' },
       { id: 'else-email', group: 'Elsewhere', label: 'Email', hint: site.email, keywords: 'email mail contact idderfsalem98', icon: 'mail', href: `mailto:${site.email}`, kind: 'mailto' },
     ];
     return [...pages, ...projectItems, ...elsewhere];

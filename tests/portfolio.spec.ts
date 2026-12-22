@@ -279,9 +279,12 @@ test.describe('content guardrails', () => {
     await page.goto('/contact/', { waitUntil: 'networkidle' });
     await expect(page.getByRole('link', { name: new RegExp(site.email) })).toBeVisible();
     await expect(page.locator(`a[href="${site.facebook}"]`).first()).toBeVisible();
+    await expect(page.locator(`a[href="${site.calendly}"]`).first()).toBeVisible();
     await expect(page.locator('.site-footer a[href="https://www.facebook.com/slubbles"]')).toBeVisible();
+    await expect(page.locator('.site-footer a[href="https://calendly.com/idderfsalem/30min"]')).toBeVisible();
     await page.goto('/about/', { waitUntil: 'networkidle' });
     await expect(page.locator('.site-footer a[href="https://www.facebook.com/slubbles"]')).toBeVisible();
+    await expect(page.locator('.site-footer a[href="https://calendly.com/idderfsalem/30min"]')).toBeVisible();
   });
 });
 
@@ -380,6 +383,7 @@ test.describe('navigation and project explorer', () => {
       'www.linkedin.com',
       'www.facebook.com',
       'snarbles.xyz',
+      'calendly.com',
     ]);
 
     for (const route of allRoutes) {

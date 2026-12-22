@@ -31,6 +31,7 @@ I like taking an idea from a blank repo to something shipped. That usually means
 - X: [@idderfsalem](https://x.com/idderfsalem)
 - LinkedIn: [in/idderfsalem](https://www.linkedin.com/in/idderfsalem/)
 - Facebook: [facebook.com/slubbles](https://www.facebook.com/slubbles)
+- Book a 30-min call: [calendly.com/idderfsalem/30min](https://calendly.com/idderfsalem/30min)
 - Email: [idderfsalem98@gmail.com](mailto:idderfsalem98@gmail.com)
 
 ## About this site

@@ -19,6 +19,9 @@ export function Footer() {
           <a href={site.facebook} target="_blank" rel="noopener noreferrer">
             Facebook
           </a>
+          <a href={site.calendly} target="_blank" rel="noopener noreferrer">
+            Book a call
+          </a>
           <a href={`mailto:${site.email}`}>Email</a>
           <Link href="/contact/">Say hi</Link>
         </div>
