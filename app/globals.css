@@ -2161,7 +2161,7 @@ a.card:hover .card-cta span {
 /* Responsive                                                                 */
 /* -------------------------------------------------------------------------- */
 
-@media (min-width: 1440px) {
+@media (min-width: 1536px) {
   .ask-dock {
     left: calc(var(--sidebar-w) + 64px + max(0px, (100vw - var(--sidebar-w) - 104px - 1104px) / 2) + 384px);
     right: auto;
@@ -2176,7 +2176,7 @@ a.card:hover .card-cta span {
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1439px) {
+@media (min-width: 1024px) and (max-width: 1535px) {
   .toc-col {
     display: none;
   }

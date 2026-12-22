@@ -195,10 +195,13 @@ test.describe('visual fidelity to the Polar docs shell', () => {
     expect(await avatar.evaluate((element) => getComputedStyle(element).borderRadius)).toBe('50%');
   });
 
-  test('alignment holds at 1280 and 1024: content, hero, cards, and ask bar share the content edge', async ({ page }) => {
-    for (const [width, height, expectedX, expectedWidth] of [
-      [1280, 720, 420, 768],
-      [1024, 768, 368, 616],
+  test('alignment holds at 1024, 1280, 1440, 1536, and 2560: content, hero, cards, TOC, and ask bar line up', async ({ page }) => {
+    for (const [width, height, expectedX, expectedWidth, expectedToc] of [
+      [1024, 768, 368, 616, 0],
+      [1280, 720, 420, 768, 0],
+      [1440, 900, 500, 768, 0],
+      [1536, 864, 380, 768, 304],
+      [2560, 1440, 892, 768, 304],
     ] as const) {
       await page.setViewportSize({ width, height });
       await page.goto('/', { waitUntil: 'networkidle' });
@@ -238,7 +241,7 @@ test.describe('visual fidelity to the Polar docs shell', () => {
       expect(info.logoPhoto?.width).toBeCloseTo(info.logoPhoto?.height ?? 0, 0);
       expect(info.overflowX).toBe(0);
       expect(info.sidebar?.width).toBe(304);
-      expect(info.tocCol?.width ?? 0).toBe(0);
+      expect(info.tocCol?.width ?? 0).toBe(expectedToc);
     }
   });
 });
